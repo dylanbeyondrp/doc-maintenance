@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SASP DOC — System Notice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --surface: #12171f;
+      --surface-alt: #1a2029;
+      --border: #2a3340;
+      --border-strong: #3a4553;
+      --text: #e8ecf1;
+      --text-muted: #8b95a3;
+      --text-faint: #5a6470;
+      --accent: #c9a961;
+      --accent-dim: #8a7642;
+      --danger: #b84545;
+      --danger-dim: #7a2e2e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at top, rgba(201, 169, 97, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(184, 69, 69, 0.03) 0%, transparent 50%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shield {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shield svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .top-bar-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .top-bar-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(184, 69, 69, 0.12);
+      border: 1px solid var(--danger-dim);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #d97070;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(184, 69, 69, 0.5); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(184, 69, 69, 0); }
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .card {
+      max-width: 720px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      padding: 32px 40px 20px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--danger) 0%, var(--accent) 100%);
+    }
+
+    .classification {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .card-body {
+      padding: 32px 40px;
+    }
+
+    .notice-block {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--danger);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .notice-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--danger);
+      margin-bottom: 8px;
+    }
+
+    .notice-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .notice-text strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .detail {
+      padding: 16px 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .detail-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .body-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .body-text p + p {
+      margin-top: 12px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-faint);
+      line-height: 1.6;
+    }
+
+    .footer-note svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-faint);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+
+    footer .ref {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .card-header, .card-body {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      h1 { font-size: 22px; }
+      .top-bar { padding: 12px 16px; }
+      .top-bar-sub { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="shield">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L4 5V11C4 16.5 7.5 21.5 12 22C16.5 21.5 20 16.5 20 11V5L12 2Z"
+                stroke="#c9a961" stroke-width="1.5" fill="rgba(201, 169, 97, 0.08)"/>
+          <path d="M9 12L11 14L15 10" stroke="#c9a961" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="top-bar-title">SASP Department of Corrections</div>
+        <div class="top-bar-sub">Secure Access Portal</div>
+      </div>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      System Offline
+    </div>
+  </div>
+
+  <main>
+    <div class="card">
+      <div class="card-header">
+        <div class="classification">Official Notice · Restricted Access</div>
+        <h1>System temporarily offline</h1>
+        <div class="subtitle">Access to the SASP DOC dashboard has been suspended pending review.</div>
+      </div>
+
+      <div class="card-body">
+        <div class="notice-block">
+          <div class="notice-label">Active Advisory</div>
+          <div class="notice-text">
+            We are currently <strong>tracing a possible breach</strong> in violation of
+            <strong>DOJ 9-48.000</strong>. Access has been restricted while the incident
+            is being reviewed and containment procedures are executed.
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail">
+            <div class="detail-label">Status</div>
+            <div class="detail-value">Under Review</div>
+          </div>
+          <div class="detail">
+            <div class="detail-label">Scope</div>
+            <div class="detail-value">All Personnel</div>
+          </div>
+          <div class="detail">
+            <div class="detail-label">Reference</div>
+            <div class="detail-value">DOJ 9-48.000</div>
+          </div>
+        </div>
+
+        <div class="body-text">
+          <p>
+            All login attempts, reports, and account activity have been temporarily
+            paused. Session data remains preserved and no work in progress has been lost.
+          </p>
+          <p>
+            Personnel should stand by for further instruction from command. Do not
+            attempt to circumvent the outage or authenticate through alternate channels.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div>
+            Service will be restored once the review is complete. This page will not
+            automatically refresh — check back periodically or wait for notification
+            through the standard command channels.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="ref">SASP-DOC</span> · Secure Systems Division · Incident Response Active
+  </footer>
+</body>
+</html>
